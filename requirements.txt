@@ -1,0 +1,8 @@
+jsonschema
+mcp
+pydantic
+starlette
+uvicorn
+fastapi
+autogen-agentchat
+autogen-ext[openai]

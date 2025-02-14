@@ -1,0 +1,429 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "http://example.com/transition-enhanced.json",
+    "type": "object",
+    "title": "Enhanced Transition Schema",
+    "properties": {
+        "nodes": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "server_script_path": {
+                        "type": "string"
+                    },
+                    "server_tools": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "tool_id": {
+                                    "type": "number"
+                                },
+                                "tool_name": {
+                                    "type": "string"
+                                },
+                                "endpoint": {
+                                    "type": "string"
+                                },
+                                "input_schema": {
+                                    "type": "object",
+                                    "description": "Unified schema for server inputs",
+                                    "properties": {
+                                        "predefined_fields": {
+                                            "type": "array",
+                                            "description": "Explicitly defined input fields required by the server.",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "field_name": {
+                                                        "type": "string",
+                                                        "description": "The name of the input parameter."
+                                                    },
+                                                    "data_type": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "type": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "string",
+                                                                    "number",
+                                                                    "boolean",
+                                                                    "array",
+                                                                    "object"
+                                                                ],
+                                                                "description": "The base type of the field."
+                                                            },
+                                                            "description": {
+                                                                "type": "string",
+                                                                "description": "Optional description of the field."
+                                                            },
+                                                            "format": {
+                                                                "type": "string",
+                                                                "description": "Optional format for string types (e.g., 'date', 'email')."
+                                                            },
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "string",
+                                                                            "number",
+                                                                            "boolean",
+                                                                            "array",
+                                                                            "object"
+                                                                        ],
+                                                                        "description": "The type of items in the array."
+                                                                    },
+                                                                    "properties": {
+                                                                        "type": "object",
+                                                                        "description": "Schema definition for object items.",
+                                                                        "additionalProperties": true
+                                                                    },
+                                                                    "required": {
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "description": "Required fields inside the object items."
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "type"
+                                                        ],
+                                                        "description": "The data type of the input parameter, stored as a rich metadata object."
+                                                    },
+                                                    "required": {
+                                                        "type": "boolean",
+                                                        "default": false,
+                                                        "description": "Indicates whether this field is mandatory."
+                                                    }
+                                                },
+                                                "required": [
+                                                    "field_name",
+                                                    "data_type",
+                                                    "required"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "predefined_fields"
+                                    ]
+                                },
+                                "output_schema": {
+                                    "type": "object",
+                                    "description": "Unified schema for server outputs",
+                                    "properties": {
+                                        "predefined_fields": {
+                                            "type": "array",
+                                            "description": "Explicitly defined output fields generated by the server.",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "field_name": {
+                                                        "type": "string",
+                                                        "description": "The name of the output field."
+                                                    },
+                                                    "data_type": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "type": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "string",
+                                                                    "number",
+                                                                    "boolean",
+                                                                    "array",
+                                                                    "object"
+                                                                ],
+                                                                "description": "The base type of the field."
+                                                            },
+                                                            "description": {
+                                                                "type": "string",
+                                                                "description": "Optional description of the field."
+                                                            },
+                                                            "format": {
+                                                                "type": "string",
+                                                                "description": "Optional format for string types (e.g., 'date', 'email')."
+                                                            },
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "string",
+                                                                            "number",
+                                                                            "boolean",
+                                                                            "array",
+                                                                            "object"
+                                                                        ],
+                                                                        "description": "The type of items in the array."
+                                                                    },
+                                                                    "properties": {
+                                                                        "type": "object",
+                                                                        "description": "Schema definition for object items.",
+                                                                        "additionalProperties": true
+                                                                    },
+                                                                    "required": {
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "description": "Required fields inside the object items."
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "type"
+                                                        ],
+                                                        "description": "The data type of the input parameter, stored as a rich metadata object."
+                                                    }
+                                                },
+                                                "required": [
+                                                    "field_name",
+                                                    "data_type"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "predefined_fields"
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "tool_id",
+                                "tool_name",
+                                "endpoint",
+                                "input_schema",
+                                "output_schema"
+                            ]
+                        }
+                    }
+                },
+                "required": [
+                    "id",
+                    "server_script_path",
+                    "server_tools"
+                ]
+            }
+        },
+        "transitions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "sequence": {
+                        "type": "integer"
+                    },
+                    "transition_type": {
+                        "type": "string",
+                        "enum": [
+                            "initial",
+                            "standard",
+                            "reflection"
+                        ]
+                    },
+                    "node_info": {
+                        "type": "object",
+                        "properties": {
+                            "node_id": {
+                                "type": "string"
+                            },
+                            "tools_to_use": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "tool_id": {
+                                            "type": "number"
+                                        },
+                                        "tool_name": {
+                                            "type": "string"
+                                        },
+                                        "tool_params": {
+                                            "type": "object",
+                                            "description": "Parameters to invoke the tool with",
+                                            "properties": {
+                                                "items": {
+                                                    "type": "array",
+                                                    "description": "List of tool parameters",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "field_name": {
+                                                                "type": "string",
+                                                                "description": "The name of the input parameter."
+                                                            },
+                                                            "data_type": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "string",
+                                                                    "number",
+                                                                    "boolean",
+                                                                    "array",
+                                                                    "object"
+                                                                ]
+                                                            },
+                                                            "field_value": {
+                                                                "description": "The actual value of the input parameter.",
+                                                                "oneOf": [
+                                                                    {
+                                                                        "type": "string"
+                                                                    },
+                                                                    {
+                                                                        "type": "number"
+                                                                    },
+                                                                    {
+                                                                        "type": "boolean"
+                                                                    },
+                                                                    {
+                                                                        "type": "array"
+                                                                    },
+                                                                    {
+                                                                        "type": "object"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "field_name",
+                                                            "data_type",
+                                                            "field_value"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "items"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "tool_id",
+                                        "tool_name"
+                                    ]
+                                }
+                            },
+                            "input_data": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "from": {
+                                            "type": "string"
+                                        },
+                                        "data_type": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "from",
+                                        "data_type"
+                                    ]
+                                }
+                            },
+                            "output_data": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "to": {
+                                            "type": "string"
+                                        },
+                                        "data_type": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "to",
+                                        "data_type"
+                                    ]
+                                }
+                            }
+                        },
+                        "required": [
+                            "node_id",
+                            "tools_to_use",
+                            "input_data",
+                            "output_data"
+                        ]
+                    },
+                    "reflection": {
+                        "type": "object",
+                        "properties": {
+                            "iteration_count": {
+                                "type": "integer"
+                            },
+                            "max_iterations": {
+                                "type": "integer"
+                            }
+                        },
+                        "required": [
+                            "iteration_count",
+                            "max_iterations"
+                        ]
+                    },
+                    "conditional_routing": {
+                        "type": "object",
+                        "properties": {
+                            "cases": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "value": {
+                                            "type": "string"
+                                        },
+                                        "next_node": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "value",
+                                        "next_node"
+                                    ]
+                                }
+                            }
+                        },
+                        "required": [
+                            "cases"
+                        ]
+                    },
+                    "end": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "id",
+                    "sequence",
+                    "transition_type",
+                    "node_info",
+                    "end"
+                ]
+            }
+        }
+    },
+    "required": [
+        "nodes",
+        "transitions"
+    ]
+}
